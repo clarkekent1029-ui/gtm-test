@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Performance Marketing Lab</title>
+     <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W4C5NX79');</script>
+    <!-- End Google Tag Manager -->
+
+    <style>
+        :root {
+            --primary: #3b5bdb;
+            --primary-dark: #2f4ac0;
+            --bg: #faf9f6;
+            --surface: #ffffff;
+            --text: #2c353d;
+            --muted: #64748b;
+            --border: #e6e3dc;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            margin: 0;
+            padding: 28px 20px;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        nav {
+            max-width: 1100px;
+            margin: 0 auto 28px auto;
+            background: var(--surface);
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(30, 41, 59, 0.03);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            padding: 4px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        nav a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .catalog-header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            color: #1e293b;
+        }
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .controls-bar select,
+        .controls-bar input {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--surface);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .controls-bar select:focus,
+        .controls-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.12);
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: var(--surface);
+            padding: 26px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(30, 41, 59, 0.035);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(30, 41, 59, 0.06);
+        }
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3b5bdb;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.2rem;
+            font-weight: 650;
+            color: #1e293b;
+        }
+        .card a.product-title-link {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s ease;
+        }
+        .card a.product-title-link:hover {
+            color: var(--primary);
+        }
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+        .card-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+            border-top: 1px solid #f1efe9;
+            padding-top: 16px;
+        }
+        .btn {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.875rem;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn-outline {
+            background: #f4f2ec;
+            color: #334155;
+            border: 1px solid #e2dfd7;
+        }
+        .btn-outline:hover {
+            background: #eae6dd;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(59, 91, 219, 0.18);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+     <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4C5NX79"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <div class="container">
+        <div class="catalog-header">
+            <h1>Performance Merchandise Catalog</h1>
+            <div class="controls-bar">
+                <input type="text" id="product-search" placeholder="Search catalog...">
+                <select id="sort-select">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            <!-- Product 1 -->
+            <div class="card product-card" data-price="799">
+                <div>
+                    <span class="badge">Apparel</span>
+                    <h2><a href="product-tshirt.html" class="product-title-link">Analytics T-Shirt</a></h2>
+                    <p style="color: #64748b; font-size: 0.9rem;">High-durability combed cotton tee featuring event tracking graphics.</p>
+                    <div class="price">₹799</div>
+                </div>
+                <div class="card-buttons">
+                    <a href="product-tshirt.html" class="btn btn-outline">Details Page</a>
+                    <button class="btn btn-primary add-to-cart-btn" data-id="PROD-01" data-name="Analytics T-Shirt" data-price="799">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card product-card" data-price="349">
+                <div>
+                    <span class="badge">Accessories</span>
+                    <h2><a href="product-mug.html" class="product-title-link">GTM Coffee Mug</a></h2>
+                    <p style="color: #64748b; font-size: 0.9rem;">Ceramic 350ml mug built for long debugging nights in preview mode.</p>
+                    <div class="price">₹349</div>
+                </div>
+                <div class="card-buttons">
+                    <a href="product-mug.html" class="btn btn-outline">Details Page</a>
+                    <button class="btn btn-primary add-to-cart-btn" data-id="PROD-02" data-name="GTM Coffee Mug" data-price="349">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card product-card" data-price="1499">
+                <div>
+                    <span class="badge">Apparel</span>
+                    <h2><a href="product-hoodie.html" class="product-title-link">GA4 Debugger Hoodie</a></h2>
+                    <p style="color: #64748b; font-size: 0.9rem;">Heavyweight thermal hoodie designed for cold server rooms and remote audits.</p>
+                    <div class="price">₹1499</div>
+                </div>
+                <div class="card-buttons">
+                    <a href="product-hoodie.html" class="btn btn-outline">Details Page</a>
+                    <button class="btn btn-primary add-to-cart-btn" data-id="PROD-03" data-name="GA4 Debugger Hoodie" data-price="1499">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = (JSON.parse(localStorage.getItem('gtm_cart')) || []).length;
+        }
+        updateCartCount();
+
+        // Catalog view_item_list event
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: "view_item_list",
+            ecommerce: {
+                item_list_id: "catalog_main",
+                item_list_name: "Main Products Catalog",
+                items: [
+                    { item_id: "PROD-01", item_name: "Analytics T-Shirt", price: 799, index: 1 },
+                    { item_id: "PROD-02", item_name: "GTM Coffee Mug", price: 349, index: 2 },
+                    { item_id: "PROD-03", item_name: "GA4 Debugger Hoodie", price: 1499, index: 3 }
+                ]
+            }
+        });
+
+        // Quick add-to-cart from catalog
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+
+                let cart = JSON.parse(localStorage.getItem('gtm_cart')) || [];
+                cart.push({ id, name, price, quantity: 1 });
+                localStorage.setItem('gtm_cart', JSON.stringify(cart));
+                updateCartCount();
+
+                window.dataLayer.push({
+                    event: "add_to_cart",
+                    ecommerce: {
+                        currency: "INR",
+                        value: price,
+                        items: [{ item_id: id, item_name: name, price: price, quantity: 1 }]
+                    }
+                });
+                alert(`${name} added to cart!`);
+            });
+        });
+
+        // Search & Sort filters
+        document.getElementById('product-search').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(query) ? 'flex' : 'none';
+            });
+        });
+
+        document.getElementById('sort-select').addEventListener('change', function() {
+            const grid = document.getElementById('product-grid');
+            const cards = Array.from(grid.getElementsByClassName('product-card'));
+            cards.sort((a, b) => {
+                let pA = parseFloat(a.getAttribute('data-price'));
+                let pB = parseFloat(b.getAttribute('data-price'));
+                if (this.value === 'low-high') return pA - pB;
+                if (this.value === 'high-low') return pB - pA;
+                return 0;
+            });
+            cards.forEach(card => grid.appendChild(card));
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+</html>
+
