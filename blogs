@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs & Insights - Performance Marketing Lab</title>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W4C5NX79');</script>
+    <!-- End Google Tag Manager -->
+
+    <style>
+        :root {
+            --primary: #3b5bdb;
+            --primary-dark: #2f4ac0;
+            --success: #15803d;
+            --bg: #faf9f6;
+            --surface: #ffffff;
+            --text: #2c353d;
+            --muted: #64748b;
+            --border: #e6e3dc;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            margin: 0;
+            padding: 28px 20px;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        nav {
+            max-width: 1000px;
+            margin: 0 auto 28px auto;
+            background: var(--surface);
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(30, 41, 59, 0.03);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            padding: 4px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        nav a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .blog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .blog-header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            color: #1e293b;
+        }
+        .search-bar input {
+            padding: 10px 14px;
+            width: 260px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--surface);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.12);
+        }
+        .filter-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: var(--surface);
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .tag.active,
+        .tag:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: var(--surface);
+            padding: 26px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(30, 41, 59, 0.035);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(30, 41, 59, 0.06);
+        }
+        .meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            font-weight: 650;
+            color: #1e293b;
+        }
+        p {
+            font-size: 0.94rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1efe9;
+            padding-top: 16px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.875rem;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(59, 91, 219, 0.16);
+            transition: background-color 0.2s ease;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+        .share-btn {
+            background: #f4f2ec;
+            color: #475569;
+            border: 1px solid #e2dfd7;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+        .share-btn:hover {
+            background: #eae6dd;
+        }
+        .newsletter-box {
+            background: #ffffff;
+            color: var(--text);
+            padding: 36px 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(30, 41, 59, 0.04);
+            text-align: center;
+            margin-top: 36px;
+        }
+        .newsletter-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.3rem;
+            font-weight: 650;
+            color: #1e293b;
+        }
+        .newsletter-box form {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .newsletter-box input {
+            padding: 11px 14px;
+            width: 300px;
+            max-width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--surface);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .newsletter-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.12);
+        }
+        .newsletter-box button {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(59, 91, 219, 0.18);
+            transition: background-color 0.2s ease;
+        }
+        .newsletter-box button:hover {
+            background: var(--primary-dark);
+        }
+        #article-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.35);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: var(--surface);
+            padding: 32px 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 1.3rem;
+            color: var(--muted);
+            cursor: pointer;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .close-modal:hover {
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+     <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4C5NX79"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <div class="container">
+        <div class="blog-header">
+            <h1>Marketing & Analytics Insights</h1>
+            <div class="search-bar">
+                <input type="text" id="blog-search-input" placeholder="Search articles...">
+            </div>
+        </div>
+
+        <div class="filter-tags">
+            <span class="tag active" data-category="all">All Articles</span>
+            <span class="tag" data-category="analytics">GA4 & GTM</span>
+            <span class="tag" data-category="seo">SEO Strategy</span>
+            <span class="tag" data-category="ppc">Paid Media</span>
+        </div>
+
+        <div class="blog-grid" id="blog-grid">
+            <div class="card blog-card" data-category="analytics" data-id="POST-01">
+                <div>
+                    <div class="meta"><span>📅 Sep 12, 2026</span><span>⏱️ 5 min</span><span>🏷️ GA4 & GTM</span></div>
+                    <h2>Mastering Custom Event Parameters in GA4</h2>
+                    <p>Learn how to pass user-defined variables and context flags into GA4 via structured dataLayer pushes.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn read-article-btn" data-title="Mastering Custom Event Parameters in GA4" data-id="POST-01">Read Article</button>
+                    <button class="share-btn" data-platform="LinkedIn" data-title="Mastering Custom Event Parameters in GA4">Share</button>
+                </div>
+            </div>
+
+            <div class="card blog-card" data-category="seo" data-id="POST-02">
+                <div>
+                    <div class="meta"><span>📅 Sep 10, 2026</span><span>⏱️ 7 min</span><span>🏷️ SEO</span></div>
+                    <h2>Technical SEO Audits: Resolving 404s & Canonical Mismatches</h2>
+                    <p>A step-by-step diagnostic framework for discovering crawl traps and fixing indexation drop-offs.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn read-article-btn" data-title="Technical SEO Audits: Resolving 404s & Canonical Mismatches" data-id="POST-02">Read Article</button>
+                    <button class="share-btn" data-platform="Twitter" data-title="Technical SEO Audits: Resolving 404s & Canonical Mismatches">Share</button>
+                </div>
+            </div>
+
+            <div class="card blog-card" data-category="ppc" data-id="POST-03">
+                <div>
+                    <div class="meta"><span>📅 Sep 05, 2026</span><span>⏱️ 4 min</span><span>🏷️ PPC</span></div>
+                    <h2>Smart Bidding Mechanics: Value-Based Optimization Explained</h2>
+                    <p>Unpack how machine learning bidding algorithms leverage first-party value rules to scale ROAS.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn read-article-btn" data-title="Smart Bidding Mechanics: Value-Based Optimization Explained" data-id="POST-03">Read Article</button>
+                    <button class="share-btn" data-platform="LinkedIn" data-title="Smart Bidding Mechanics: Value-Based Optimization Explained">Share</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter-box">
+            <h3>Subscribe to Our Weekly Growth Digest</h3>
+            <p style="color: var(--muted); margin-bottom: 20px;">Get advanced tracking guides straight to your inbox.</p>
+            <form id="newsletter-form">
+                <input type="email" id="newsletter-email" required placeholder="Enter your business email">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="article-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h3 id="modal-title" style="margin-top: 0; color: #1e293b;">Article Title</h3>
+            <p style="color: var(--muted); margin-bottom: 20px;">Simulated article view container. All tracking signals have been sent to the dataLayer.</p>
+            <button class="btn" id="modal-finish-reading">Mark Article as Read</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('cart-count').innerText = (JSON.parse(localStorage.getItem('gtm_cart')) || []).length;
+
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const cat = this.getAttribute('data-category');
+                document.querySelectorAll('.blog-card').forEach(card => {
+                    card.style.display = (cat === 'all' || card.getAttribute('data-category') === cat) ? 'flex' : 'none';
+                });
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({ event: "blog_category_filter", filter_category: cat });
+            });
+        });
+
+        const searchInput = document.getElementById('blog-search-input');
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+            searchTimeout = setTimeout(() => {
+                if(query.length > 2) {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({ event: "internal_search", search_term: query });
+                }
+            }, 600);
+            document.querySelectorAll('.blog-card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(query.toLowerCase()) ? 'flex' : 'none';
+            });
+        });
+
+        const modal = document.getElementById('article-modal');
+        document.querySelectorAll('.read-article-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.getElementById('modal-title').innerText = this.getAttribute('data-title');
+                modal.style.display = 'flex';
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: "select_content",
+                    content_type: "blog_article",
+                    item_id: this.getAttribute('data-id'),
+                    item_name: this.getAttribute('data-title')
+                });
+            });
+        });
+        document.getElementById('close-modal').addEventListener('click', () => modal.style.display = 'none');
+        document.getElementById('modal-finish-reading').addEventListener('click', () => {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: "article_fully_read" });
+            alert("Article completion tracked!");
+            modal.style.display = 'none';
+        });
+
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({ event: "share", method: this.getAttribute('data-platform'), content_type: "article", item_name: this.getAttribute('data-title') });
+                alert(`Shared event tracked for ${this.getAttribute('data-platform')}!`);
+            });
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: "generate_lead", form_destination: "Blog Newsletter Footer" });
+            alert("Thank you for subscribing!");
+            this.reset();
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+</html>
