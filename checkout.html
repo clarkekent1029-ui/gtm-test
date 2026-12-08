@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Performance Marketing Lab</title>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W4C5NX79');</script>
+    <!-- End Google Tag Manager -->
+
+    <style>
+        :root {
+            --primary: #3b5bdb;
+            --primary-dark: #2f4ac0;
+            --success: #15803d;
+            --bg: #faf9f6;
+            --surface: #ffffff;
+            --text: #2c353d;
+            --muted: #64748b;
+            --border: #e6e3dc;
+            --danger: #dc2626;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 28px 20px;
+            line-height: 1.6;
+        }
+        nav {
+            max-width: 960px;
+            margin: 0 auto 28px auto;
+            background: var(--surface);
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(30, 41, 59, 0.03);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            padding: 4px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        nav a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .checkout-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(30, 41, 59, 0.04);
+            margin-bottom: 22px;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            font-weight: 650;
+            letter-spacing: -0.015em;
+            color: #1e293b;
+            border-bottom: 1px solid #f1efe9;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--surface);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input[type="text"]:focus,
+        input[type="tel"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.12);
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .summary-item-details {
+            display: flex;
+            flex-direction: column;
+        }
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0;
+            text-align: left;
+            margin-top: 3px;
+        }
+        .remove-item-btn:hover {
+            text-decoration: underline;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.18rem;
+            color: #1e293b;
+            border-top: 1px solid #e6e3dc;
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+        .coupon-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .coupon-box input {
+            text-transform: uppercase;
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--surface);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .coupon-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.12);
+        }
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            width: 100%;
+            padding: 13px 18px;
+            font-size: 0.98rem;
+            margin-top: 18px;
+            box-shadow: 0 2px 6px rgba(59, 91, 219, 0.18);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .btn-secondary {
+            background: #f4f2ec;
+            color: #334155;
+            border: 1px solid #e2dfd7;
+        }
+        .btn-secondary:hover {
+            background: #eae6dd;
+        }
+        .discount-text {
+            color: var(--success);
+            font-weight: 600;
+            display: none;
+        }
+        .animation-pop {
+            animation: popPulse 0.4s ease-in-out;
+        }
+        @keyframes popPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); background: #f4fbf6; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+     <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4C5NX79"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <div class="checkout-container">
+        <div>
+            <div class="card">
+                <h2>Billing & Contact Details</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address *</label>
+                        <input type="text" id="address" required placeholder="House/Flat No, Street Name, City">
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h2>Payment Method</h2>
+                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">🔒 Simulated Secure Checkout Gateway for Analytics Training.</p>
+                <button type="button" class="btn btn-primary" id="complete-purchase-btn">Place Order & Pay</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="card" id="summary-card">
+                <h2>Order Summary</h2>
+                <div id="cart-items-container"></div>
+                
+                <div class="coupon-box">
+                    <input type="text" id="coupon-input" placeholder="Try code: SAVE20">
+                    <button type="button" class="btn btn-secondary" id="apply-coupon-btn">Apply</button>
+                </div>
+                <p id="coupon-feedback" style="font-size: 0.85rem; margin-top: 6px;"></p>
+
+                <div class="summary-item" style="margin-top: 16px;">
+                    <span>Subtotal</span>
+                    <span>₹<span id="subtotal-val">0</span></span>
+                </div>
+                <div class="summary-item discount-row" style="display: none;">
+                    <span>Discount (<span id="applied-code-label"></span>)</span>
+                    <span class="discount-text">-₹<span id="discount-val">0</span></span>
+                </div>
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <span>₹<span id="final-total-val">0</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem('gtm_cart')) || [
+    { id: 'PROD-01', name: 'Analytics T-Shirt', price: 799 }
+  ];
+
+  let subtotal = 0;
+  let discountAmount = 0;
+  let appliedCouponCode = "";
+  let orderCompleted = false; 
+  let shippingInfoSent = false;
+  let paymentInfoSent = false;
+
+  function renderCartItems() {
+    const itemsContainer = document.getElementById('cart-items-container');
+    itemsContainer.innerHTML = "";
+    subtotal = 0;
+
+    if (cart.length === 0) {
+      itemsContainer.innerHTML = `<p style="color: #64748b; font-size: 0.9rem;">Your cart is empty.</p>`;
+    }
+
+    cart.forEach((item, index) => {
+      subtotal += item.price;
+      itemsContainer.innerHTML += `
+        <div class="summary-item">
+          <div class="summary-item-details">
+            <span>${item.name}</span>
+            <button type="button" class="remove-item-btn" data-index="${index}">Remove</button>
+          </div>
+          <span>₹${item.price}</span>
+        </div>`;
+    });
+
+    document.getElementById('cart-count').innerText = cart.length;
+    updateTotals();
+    attachRemoveListeners();
+  }
+
+  function updateTotals() {
+    let finalVal = subtotal - discountAmount;
+    if (finalVal < 0) finalVal = 0;
+    document.getElementById('subtotal-val').innerText = subtotal;
+    document.getElementById('discount-val').innerText = discountAmount;
+    document.getElementById('final-total-val').innerText = finalVal;
+  }
+
+  // --- REMOVE FROM CART EVENT ---
+  function attachRemoveListeners() {
+    document.querySelectorAll('.remove-item-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const index = parseInt(this.getAttribute('data-index'));
+        const removedItem = cart[index];
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "remove_from_cart",
+          ecommerce: {
+            currency: "INR",
+            value: removedItem.price,
+            items: [{
+              item_id: removedItem.id,
+              item_name: removedItem.name,
+              price: removedItem.price,
+              quantity: 1
+            }]
+          }
+        });
+
+        cart.splice(index, 1);
+        localStorage.setItem('gtm_cart', JSON.stringify(cart));
+        renderCartItems();
+      });
+    });
+  }
+
+  renderCartItems();
+
+   // --- BEGIN CHECKOUT DATA LAYER PUSH ---
+  if (cart.length > 0) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "begin_checkout",
+      ecommerce: {
+        currency: "INR",
+        value: subtotal,
+        items: cart.map(item => ({
+          item_id: item.id,
+          item_name: item.name,
+          price: item.price,
+          quantity: 1
+        }))
+      }
+    });
+  }
+
+
+  // --- ADD SHIPPING INFO EVENT ---
+  // Fires when user finishes filling out billing/address form fields and focus leaves them
+  document.querySelectorAll('#full-name, #phone, #address').forEach(input => {
+    input.addEventListener('blur', function() {
+      const name = document.getElementById('full-name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      if (!shippingInfoSent && name && phone && address) {
+        shippingInfoSent = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "add_shipping_info",
+          ecommerce: {
+            currency: "INR",
+            value: subtotal - discountAmount,
+            shipping_tier: "Standard Delivery",
+            items: cart.map(item => ({
+              item_id: item.id,
+              item_name: item.name,
+              price: item.price,
+              quantity: 1
+            }))
+          }
+        });
+      }
+    });
+  });
+
+  document.getElementById('apply-coupon-btn').addEventListener('click', function() {
+    const rawCode = document.getElementById('coupon-input').value.trim().toUpperCase();
+    const feedbackEl = document.getElementById('coupon-feedback');
+    const summaryCard = document.getElementById('summary-card');
+
+    if (rawCode === "SAVE20") {
+      if (appliedCouponCode === "SAVE20") {
+        feedbackEl.style.color = "orange";
+        feedbackEl.innerText = "Coupon already applied!";
+        return;
+      }
+      appliedCouponCode = "SAVE20";
+      discountAmount = Math.round(subtotal * 0.20);
+
+      document.querySelector('.discount-row').style.display = "flex";
+      document.querySelector('.discount-text').style.display = "inline";
+      document.getElementById('applied-code-label').innerText = "SAVE20";
+
+      summaryCard.classList.remove('animation-pop');
+      void summaryCard.offsetWidth;
+      summaryCard.classList.add('animation-pop');
+
+      feedbackEl.style.color = "#15803d";
+      feedbackEl.innerText = "Success! 20% discount applied.";
+      updateTotals();
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "coupon_applied", coupon_name: "SAVE20", discount_value: discountAmount });
+    } else {
+      feedbackEl.style.color = "#dc2626";
+      feedbackEl.innerText = "Invalid coupon code. Try SAVE20";
+    }
+  });
+
+  document.getElementById('complete-purchase-btn').addEventListener('click', function() {
+    const name = document.getElementById('full-name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    if (!name || !phone || !address) {
+      alert("Please fill in all required billing and address fields.");
+      return;
+    }
+
+    // --- ADD PAYMENT INFO EVENT (Fires on button click right before purchase) ---
+    if (!paymentInfoSent) {
+      paymentInfoSent = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "add_payment_info",
+        ecommerce: {
+          currency: "INR",
+          value: subtotal - discountAmount,
+          payment_type: "Simulated Gateway",
+          items: cart.map(item => ({
+            item_id: item.id,
+            item_name: item.name,
+            price: item.price,
+            quantity: 1
+          }))
+        }
+      });
+    }
+
+    orderCompleted = true; 
+    const transactionId = "TXN-" + Math.floor(100000 + Math.random() * 900000);
+    const finalVal = subtotal - discountAmount;
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "purchase",
+      ecommerce: {
+        transaction_id: transactionId,
+        value: finalVal < 0 ? 0 : finalVal,
+        currency: "INR",
+        coupon: appliedCouponCode || "none",
+        items: cart.map(item => ({ item_id: item.id, item_name: item.name, price: item.price, quantity: 1 }))
+      }
+    });
+
+    localStorage.removeItem('gtm_cart');
+    window.location.href = `thank-you.html?tx=transactionId&val={finalVal}&coupon=${appliedCouponCode}`;
+  });
+
+  // --- INDUSTRY-STANDARD ABANDONED CART TRACKING ---
+  window.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'hidden' && !orderCompleted && cart.length > 0) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "cart_abandonment",
+        ecommerce: {
+          currency: "INR",
+          value: subtotal - discountAmount,
+          items: cart.map(item => ({
+            item_id: item.id,
+            item_name: item.name,
+            price: item.price,
+            quantity: 1
+          }))
+        }
+      });
+    }
+  });
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
