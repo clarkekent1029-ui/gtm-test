@@ -286,9 +286,7 @@
     </div>
 
 <script>
-  let cart = JSON.parse(localStorage.getItem('gtm_cart')) || [
-    { id: 'PROD-01', name: 'Analytics T-Shirt', price: 799 }
-  ];
+  let cart = JSON.parse(localStorage.getItem('gtm_cart')) || [];
 
   let subtotal = 0;
   let discountAmount = 0;
